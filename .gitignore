@@ -1,0 +1,19 @@
+# Sauvegardes automatiques créées avant chaque écriture
+*.bak
+*.bak-*
+save-backup-*/
+
+# Fichiers temporaires / générés pendant les tests
+*.tmp
+*.log
+*-gen.ini
+rdna-gen.ini
+vodka-gen.ini
+
+# Éditeurs et système
+.vscode/
+.idea/
+__pycache__/
+Thumbs.db
+desktop.ini
+.DS_Store
