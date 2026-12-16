@@ -77,6 +77,8 @@ function Get-ForkLabel([string]$dir) {
         '\\victory\\data\\'               { return 'victory (MiniXS)' }
         '\\minivi-launcher\\'             { return 'MiniXS launcher' }
         '\\MiniXS Launcher\\'             { return 'MiniXS launcher' }
+        '\\app\.tequila\.launcher\\'      { return 'tequila' }
+        '\\VIctoryBogdy\\'                { return 'VIctoryBogdy' }
     }
     if ($parent -eq 'data') { return $grand }
     return "$grand\$parent"
