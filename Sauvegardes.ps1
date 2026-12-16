@@ -7,7 +7,7 @@
     %APPDATA%\app.vglalala.vodka-rdna\data\7952987A
     C:\game\VictoryX\userdata\game\data\7952987A
 
-  La recherche regarde C:\game, %LOCALAPPDATA% et %APPDATA%.
+  La recherche regarde C:\game, %LOCALAPPDATA% et %APPDATA% (Roaming).
   La comparaison se fait sur la date du fichier de sauvegarde le plus
   recent (et la version du profil joueur est affichee pour info).
 
@@ -36,6 +36,8 @@ $ErrorActionPreference = 'Stop'
 # ---------------------------------------------------------------------
 #  Recherche des profils de sauvegarde
 # ---------------------------------------------------------------------
+# Racines de recherche : dossier de jeux + AppData Local + AppData Roaming (%APPDATA%).
+# Couvre les forks installes sous C:\game, %LOCALAPPDATA% et %APPDATA%\Roaming.
 $Roots = @('C:\game', $env:LOCALAPPDATA, $env:APPDATA) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }
 # Dossiers systeme ou trop volumineux : on ne perd pas de temps dedans.
 $SkipTop = @(
@@ -252,7 +254,7 @@ function Copy-Save($src, $dst, [bool]$simuler) {
 # ---------------------------------------------------------------------
 Write-Host ''
 Write-Host '=== Sauvegardes GTA6 : recherche des forks ===' -ForegroundColor Cyan
-Write-Host "Titre : $Titre    (recherche dans C:\game, %LOCALAPPDATA%, %APPDATA%)"
+Write-Host "Titre : $Titre    (recherche dans C:\game, %LOCALAPPDATA%, %APPDATA%/Roaming)" -ForegroundColor DarkGray
 Write-Host ''
 
 $profiles = @(Find-Profiles)
@@ -273,12 +275,12 @@ $index = 1
 foreach ($p in $profiles) { $p | Add-Member -NotePropertyName Index -NotePropertyValue $index -Force; $index++ }
 
 $parDefaut = $profiles[0]
-Write-Host 'Sauvegardes trouvees (de la plus avancee a la plus ancienne) :'
+Write-Host 'Sauvegardes trouvees (de la plus avancee a la plus ancienne) :' -ForegroundColor Cyan
 Show-Profiles $profiles 1
 Write-Host ''
-Write-Host ("La plus avancee : {0}  ({1})" -f $parDefaut.Nom, (Format-Date $parDefaut.Derniere)) -ForegroundColor Green
-Write-Host ("Profil joueur v{0}   -   version de sauvegarde la plus haute : v{1}" -f $parDefaut.Joueur, $parDefaut.Version) -ForegroundColor DarkGray
-Write-Host 'Le classement utilise la version du profil joueur (elle augmente a chaque sauvegarde), puis la date.' -ForegroundColor DarkGray
+Write-Host ("  >> Source recommandee (la plus avancee) : {0}  ({1})" -f $parDefaut.Nom, (Format-Date $parDefaut.Derniere)) -ForegroundColor Green
+Write-Host ("     Profil joueur v{0}   -   version de sauvegarde la plus haute : v{1}" -f $parDefaut.Joueur, $parDefaut.Version) -ForegroundColor DarkGray
+Write-Host '     Le classement utilise la version du profil joueur (elle augmente a chaque sauvegarde), puis la date.' -ForegroundColor DarkGray
 Write-Host ''
 
 if ($Lister) { return }
@@ -291,8 +293,10 @@ if ($Source) {
         return
     }
 } else {
-    Write-Host "Source : $($src.Nom).  Entree = garder celle-ci, ou tape un numero pour en choisir une autre." -ForegroundColor Cyan
+    Write-Host "Source choisie par defaut : $($src.Nom)." -ForegroundColor Green
+    Write-Host '  Entree = garder celle-ci   |   numero = choisir une autre source   |   q = annuler' -ForegroundColor DarkGray
     $r = Read-Host 'Source'
+    if ($r -match '^(q|quitter|annuler)$') { Write-Host 'Annule : rien n a ete copie.' -ForegroundColor Yellow; return }
     if ($r) {
         $choix = Resolve-Profile $profiles $r
         if (-not $choix) { Write-Host "Choix invalide : $r" -ForegroundColor Red; return }
@@ -314,9 +318,10 @@ if ($Vers -and $Vers.Count -gt 0) {
 } elseif (-not $SansConfirmation -and -not $Lister) {
     Write-Host ''
     Write-Host ("Copier {0} vers tous les autres forks ({1}) ?" -f $src.Nom, $cibles.Count)
-    Write-Host '  Entree = tous les autres   -   ou numeros separes par des virgules (ex: 2,3)   -   q = annuler'
+    Write-Host '  Entree = tous les autres   -   ou numeros separes par des virgules (ex: 2,3)   -   q = annuler' -ForegroundColor DarkGray
     $r = Read-Host 'Cibles'
     if ($r -match '^(q|quitter|non|n)$') { Write-Host 'Annule : rien n a ete copie.' -ForegroundColor Yellow; return }
+    if ($r -match '^(q|quitter|annuler)$') { Write-Host 'Annule : rien n a ete copie.' -ForegroundColor Yellow; return }
     if ($r) {
         $choisies = New-Object System.Collections.Generic.List[object]
         foreach ($v in ($r -split '[,; ]+' | Where-Object { $_ })) {
@@ -342,25 +347,31 @@ if ($running.Count -gt 0 -and -not $Simuler) {
     $running | ForEach-Object { Write-Host ("  - {0} (PID {1})" -f $_.ProcessName, $_.Id) -ForegroundColor Red }
     Write-Host 'Ferme le jeu avant de copier, sinon la sauvegarde peut etre corrompue.' -ForegroundColor Yellow
     if (-not $Force) {
-        if (-not (Read-OuiNon 'Continuer quand meme ?' $false)) { Write-Host 'Annule.' -ForegroundColor Yellow; return }
+        if (-not (Read-OuiNon 'Continuer quand meme (risque de corruption) ?' $false)) { Write-Host 'Annule.' -ForegroundColor Yellow; return }
     }
 }
 
 Write-Host ''
-Write-Host 'Recapitulatif :' -ForegroundColor Cyan
-Write-Host ("  Source : {0}   ({1})" -f $src.Nom, $src.Chemin) -ForegroundColor Green
+Write-Host '================ RECAPITULATIF ================' -ForegroundColor Yellow
+Write-Host ("  SOURCE (sera copiee) : {0}" -f $src.Nom) -ForegroundColor Green
+Write-Host ("    {0}" -f $src.Chemin) -ForegroundColor DarkGreen
+Write-Host '  CIBLES (seront remplacees) :' -ForegroundColor Red
 foreach ($c in $cibles) {
-    $action = if ($Simuler) { 'serait mis a jour' } else { 'sera mis a jour' }
-    Write-Host ("  -> {0,-18} {1}   ({2})" -f $c.Nom, $action, $c.Chemin) -ForegroundColor Gray
+    $action = if ($Simuler) { 'SERAIT mis a jour (simulation)' } else { 'SERA REMPLACE' }
+    Write-Host ("    -> {0,-18} {1}" -f $c.Nom, $action) -ForegroundColor Yellow
+    Write-Host ("       {0}" -f $c.Chemin) -ForegroundColor DarkGray
 }
+Write-Host '===============================================' -ForegroundColor Yellow
 Write-Host ''
-Write-Host 'Les saves/storage actuels de chaque cible seront deplaces dans save-backup-<date>.' -ForegroundColor DarkGray
+Write-Host 'Les saves/storage actuels de chaque cible seront deplaces dans save-backup-<date> (rien n est supprime).' -ForegroundColor DarkGray
+Write-Host 'Conseil : ferme le jeu avant de copier.' -ForegroundColor DarkGray
 
 if ($Simuler) {
     Write-Host ''
     Write-Host '(simulation : rien n est ecrit)' -ForegroundColor Yellow
 } elseif (-not $SansConfirmation) {
-    if (-not (Read-OuiNon 'Confirmer la copie ?' $true)) { Write-Host 'Annule : rien n a ete copie.' -ForegroundColor Yellow; return }
+    Write-Host 'ATTENTION : cette action va remplacer les sauvegardes des cibles par la source.' -ForegroundColor Red
+    if (-not (Read-OuiNon 'Confirmer la copie ?' $false)) { Write-Host 'Annule : rien n a ete copie.' -ForegroundColor Yellow; return }
 }
 
 Write-Host ''

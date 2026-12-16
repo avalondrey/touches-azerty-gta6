@@ -1,52 +1,46 @@
-<#
-  Menu principal du dossier Touches-AZERTY.
+# Menu simple pour appliquer les touches AZERTY ou synchroniser les sauvegardes.
+# Lance par Touches-AZERTY.cmd (double-clic).
 
-    1. Applique la disposition AZERTY a tous les forks (Appliquer-Touches.ps1).
-    2. Cherche la sauvegarde GTA6 la plus avancee et la copie vers les
-       autres forks, avec sauvegarde de l'ancienne (Sauvegardes.ps1).
-    3. Quitte.
-
-  Double-clique sur Touches-AZERTY.cmd pour lancer ce menu.
-#>
-[CmdletBinding()]
-param()
-
-$ErrorActionPreference = 'Continue'
-$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$ErrorActionPreference = 'Stop'
+$dir = $PSScriptRoot
 
 function Show-Menu {
     Clear-Host
     Write-Host ''
-    Write-Host '  ==============================================' -ForegroundColor Cyan
-    Write-Host '        TOUCHES AZERTY  -  GTA6 / FORKS' -ForegroundColor Cyan
-    Write-Host '  ==============================================' -ForegroundColor Cyan
+    Write-Host '  ===============================================' -ForegroundColor Cyan
+    Write-Host '     TOUCHES AZERTY  -  GTA 6 forks' -ForegroundColor White
+    Write-Host '  ===============================================' -ForegroundColor Cyan
     Write-Host ''
-    Write-Host '   1. Appliquer les touches AZERTY (tous les forks)'
-    Write-Host '   2. Aller chercher les sauvegardes (synchroniser les forks)'
-    Write-Host '   3. Quitter'
+    Write-Host '  [1]' -ForegroundColor Green -NoNewline; Write-Host '  Appliquer les touches AZERTY (tous les forks)' -ForegroundColor White
+    Write-Host '       Detection auto : C:\game, %LOCALAPPDATA%, %APPDATA% (Roaming)' -ForegroundColor DarkGray
+    Write-Host ''
+    Write-Host '  [2]' -ForegroundColor Yellow -NoNewline; Write-Host '  Synchroniser les sauvegardes (choisir source / cibles)' -ForegroundColor White
+    Write-Host '       Affiche la plus avancee, demande confirmation avant copie' -ForegroundColor DarkGray
+    Write-Host ''
+    Write-Host '  [3]' -ForegroundColor DarkGray -NoNewline; Write-Host '  Quitter' -ForegroundColor Gray
     Write-Host ''
 }
 
-:menu while ($true) {
+while ($true) {
     Show-Menu
-    $choix = Read-Host '  Ton choix'
+    $choix = Read-Host '  Ton choix (1/2/3)'
     switch ($choix.Trim()) {
         '1' {
-            Clear-Host
-            & (Join-Path $here 'Appliquer-Touches.ps1')
             Write-Host ''
-            Read-Host '  Entree pour revenir au menu' | Out-Null
+            & (Join-Path $dir 'Appliquer-Touches.ps1')
+            Write-Host ''
+            Read-Host '  Appuie sur Entree pour revenir au menu'
         }
         '2' {
-            Clear-Host
-            & (Join-Path $here 'Sauvegardes.ps1')
             Write-Host ''
-            Read-Host '  Entree pour revenir au menu' | Out-Null
+            & (Join-Path $dir 'Sauvegardes.ps1')
+            Write-Host ''
+            Read-Host '  Appuie sur Entree pour revenir au menu'
         }
-        '3' { break menu }
-        default { }
+        '3' { break }
+        default {
+            Write-Host '  Choix invalide : tape 1, 2 ou 3.' -ForegroundColor Red
+            Start-Sleep -Milliseconds 900
+        }
     }
 }
-
-Write-Host ''
-Write-Host '  A bientot.' -ForegroundColor Cyan

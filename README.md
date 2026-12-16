@@ -25,7 +25,7 @@ Pas de fichier par fork à recopier à la main : tout part de [`touches.ini`](to
 ## Pourquoi
 
 Les forks GTA 6 utilisent plusieurs formats de fichiers (`bindings.ini`, `controls.ini`) et
-des chemins différents (dossier du jeu, `%APPDATA%`, `%LOCALAPPDATA%`). Quand un nouveau fork sort, il suffit
+des chemins différents (dossier du jeu, `%APPDATA%` = Roaming, `%LOCALAPPDATA%` = Local). Quand un nouveau fork sort, il suffit
 de le lancer : s'il ressemble à un fork connu, il est mis à jour automatiquement. Sinon, une petite
 section dans `touches.ini` suffit — **aucun script à modifier**.
 
@@ -103,7 +103,7 @@ Si tu préfères un fork précis sans passer par le menu :
 - **Fusion, pas écrasement** : seules les lignes connues sont remplacées. Sensibilité, réglages, commentaires et lignes ajoutées par une mise à jour du jeu sont conservés.
 - **Backup systématique** : avant chaque écriture, l'ancien fichier est copié en `bindings.ini.bak-AAAAMMJJ-HHMMSS`.
 - **Idempotent** : relancer le script plusieurs fois ne change rien une fois les fichiers à jour.
-- **Détection large** : recherche dans le dossier d'installation des forks (par défaut `C:\game`), `%LOCALAPPDATA%` et `%APPDATA%`, avec profondeur limitée. Les dossiers `cache`, `Temp`, `target`, `saves`, `node_modules`, etc. sont ignorés.
+- **Détection large** : recherche dans le dossier d'installation des forks (par défaut `C:\game`), `%APPDATA%` (**Roaming**) et `%LOCALAPPDATA%` (**Local**), avec profondeur limitée. Les dossiers `cache`, `Temp`, `target`, `saves`, `node_modules`, etc. sont ignorés.
 - **Garde-fou** : le mode automatique ne touche qu'aux fichiers contenant réellement `MoveUp` / `MoveLeft` (ou `move_up` / `move_left`). Un `bindings.ini` étranger est laissé tranquille.
 
 ---
