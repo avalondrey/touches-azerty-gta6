@@ -45,6 +45,10 @@ Pour prévisualiser sans rien écrire :
 .\Appliquer-Touches.ps1 -Simuler
 ```
 
+### Installation manuelle (mode "mod" / preset)
+
+Le dossier [`presets/`](presets/) contient un `bindings.ini` AZERTY pret a copier pour chaque fork (Jaxe, VODKA-RDNA, VODKA-skuza, Tequila). Utile si tu veux deposer le fichier a la main comme un mod : voir [`presets/README.md`](presets/README.md) pour l'emplacement exact. L'outil (`Touches-AZERTY.cmd`) reste recommande car il fusionne les touches sans ecraser tes autres reglages.
+
 ---
 
 ## Le menu

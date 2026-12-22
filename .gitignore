@@ -17,3 +17,8 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+dist/
+_fix*.ps1
+_gen*.ps1
+_tmp_*.ini
