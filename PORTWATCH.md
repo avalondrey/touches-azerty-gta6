@@ -1,18 +1,26 @@
-﻿# PortWatch listing (brouillon)
+﻿# PortWatch listing (prêt à coller)
 
-**Nom :** Touches AZERTY (ZQSD) - GTA 6 forks (Jaxe / Vodka / Tequila)
+**Nom :** ZQSD VI
 
-**Résumé court :**
-Preset AZERTY (ZQSD) pour les forks GTA 6 sur PC. Remappe les touches clavier/souris en français (ZQSD, etc.) pour Jaxe, VODKA (skuza/RDNA) et Tequila — sans casser les autres réglages.
+**Catégorie :** Other
+
+**Résumé court (220 caractères max) :**
+AZERTY/ZQSD keybindings for GTA VI PC launchers (Jaxe, VODKA, Tequila). Merges controls without overwriting your other settings; ready-to-drop presets included.
 
 **Description :**
-Outil Windows (PowerShell, local, aucune connexion réseau) qui applique une disposition AZERTY (ZQSD) aux fichiers de bindings des forks GTA 6. Il fusionne uniquement les touches (déplacement, tir, menus, avion/hélico) et conserve vos autres réglages (sensibilité, etc.), avec sauvegarde `.bak` avant chaque écriture. Détection automatique des forks (jaxe versionné, vodka/rdna/tequila, VictoryX…).
+ZQSD VI remaps the keyboard/mouse bindings of GTA VI PC forks to a French AZERTY layout (ZQSD movement, etc.).
 
-- Jaxe : compatible v2026.12.21.1+ (contrôles avion/hélico PR #432 remappés en AZERTY).
-- VODKA (skuza) / VODKA-RDNA / Tequila : bindings.ini (format Darner).
+- Windows tool (PowerShell), fully local, no network.
+- Merges only control keys (movement, shooting, menus, aircraft) and keeps your other settings (sensitivity, etc.), with an automatic `.bak` backup before each write.
+- Auto-detects installed forks: Jaxe (including v2026.12.21.1+ aircraft controls from PR #432), VODKA (skuza), VODKA-RDNA, Tequila, VictoryX.
+- Also ships ready-to-copy `bindings.ini` presets in `presets/` if you prefer installing it like a mod.
 
-Contenu : script `Touches-AZERTY.cmd` (menu) + `touches.ini` (source unique) + presets `bindings.ini` prêts à copier par fork. Aucune donnée de jeu, aucune sauvegarde, aucun exécutable.
+No game files, no saves, no executable. Open source.
 
-**Catégorie suggérée :** Tool / Utility / Controls
 **Lien repo :** https://github.com/avalondrey/touches-azerty-gta6
-**Installation :** télécharger la Release, extraire, lancer `Touches-AZERTY.cmd` (ou copier le preset du dossier `presets/` correspondant à son fork). Fermer le jeu avant d'appliquer.
+**Release initiale :** v1.0.0 — https://github.com/avalondrey/touches-azerty-gta6/releases/tag/v1.0.0
+**Version :** v1.0.0
+**Licence :** (à renseigner si tu ajoutes un fichier LICENSE)
+
+## Astuce validation instantanée
+PortWatch demande de prouver que le dépôt est le tien : une fois connecté sur https://portwatch-vi.xyz/mods/#submit, copie le code affiché dans un fichier `.portwatch` à la racine du dépôt (ou dans le README), puis soumets. Si tous les contrôles passent, la fiche est publiée directement sans attendre la revue manuelle.
