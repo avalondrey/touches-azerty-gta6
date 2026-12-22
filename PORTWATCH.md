@@ -1,14 +1,14 @@
 ﻿# PortWatch listing (prêt à coller)
 
-**Nom :** ZQSD VI
+**Nom :** ZQSD VI | SafeBinds
 
 **Catégorie :** Other
 
 **Résumé court (220 caractères max) :**
-AZERTY/ZQSD keybindings for GTA VI PC launchers (Jaxe, VODKA, Tequila). Merges controls without overwriting your other settings; ready-to-drop presets included.
+AZERTY/ZQSD keybindings for GTA VI PC launchers (Jaxe, VODKA, Tequila), with automatic .bak backups before every write. Ready-to-drop presets included.
 
 **Description :**
-ZQSD VI remaps the keyboard/mouse bindings of GTA VI PC forks to a French AZERTY layout (ZQSD movement, etc.).
+ZQSD VI | SafeBinds remaps the keyboard/mouse bindings of GTA VI PC forks to a French AZERTY layout (ZQSD movement, etc.).
 
 - Windows tool (PowerShell), fully local, no network.
 - Merges only control keys (movement, shooting, menus, aircraft) and keeps your other settings (sensitivity, etc.), with an automatic `.bak` backup before each write.
