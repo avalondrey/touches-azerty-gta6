@@ -25,7 +25,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('tous', 'jaxe', 'victoryx', 'vodka', 'lesdeux')]
+    [ValidateSet('tous', 'jaxe', 'victoryx', 'vodka', 'tequila', 'lesdeux')]
     [string]$Quoi = 'tous',
     [switch]$Simuler,
     [switch]$SansAuto
@@ -38,7 +38,7 @@ if (-not (Test-Path -LiteralPath $configPath)) {
     throw "Configuration introuvable : $configPath"
 }
 
-$Directives = @('type', 'dossier', 'fichier', 'fichier2', 'fichier3', 'config', 'config_fichier', 'config_dossier', 'actif', 'reparer_lanceur', 'profondeur', 'dossiers')
+$Directives = @('type', 'dossier', 'fichier', 'fichier2', 'fichier3', 'fichier4', 'config', 'config_fichier', 'config_dossier', 'actif', 'reparer_lanceur', 'profondeur', 'dossiers')
 
 function Read-Touches([string]$path) {
     $result = New-Object System.Collections.Specialized.OrderedDictionary
@@ -96,16 +96,21 @@ function Read-ConfigValue($json, [string]$path) {
 
 function Resolve-Dossier([string]$pattern) {
     if (-not $pattern) { return @() }
-    $p = Expand-Path $pattern
-    if ($p -match '[\*\?]') {
-        return @(Get-Item -Path $p -ErrorAction SilentlyContinue |
-            Where-Object { $_.PSIsContainer } |
-            Sort-Object LastWriteTime -Descending)
+    $patterns = @($pattern -split ';')
+    $all = New-Object System.Collections.ArrayList
+    foreach ($pat in $patterns) {
+        $p = Expand-Path $pat.Trim()
+        if (-not $p) { continue }
+        if ($p -match '[\*\?]') {
+            foreach ($item in @(Get-Item -Path $p -ErrorAction SilentlyContinue |
+                Where-Object { $_.PSIsContainer } |
+                Sort-Object LastWriteTime -Descending)) { [void]$all.Add($item) }
+        }
+        elseif (Test-Path -LiteralPath $p -PathType Container) {
+            [void]$all.Add((Get-Item -LiteralPath $p))
+        }
     }
-    if (Test-Path -LiteralPath $p -PathType Container) {
-        return @(Get-Item -LiteralPath $p)
-    }
-    return @()
+    return @($all)
 }
 
 function Build-Map($section, [bool]$withCommon) {
@@ -268,7 +273,7 @@ foreach ($name in $cfg.Keys) {
     }
 
     $candidates = New-Object System.Collections.ArrayList
-    foreach ($field in @('fichier', 'fichier2', 'fichier3')) {
+    foreach ($field in @('fichier', 'fichier2', 'fichier3', 'fichier4')) {
         $e = Get-Entry $section $field
         if (-not $e) { continue }
         $p = Expand-Path $e.Value
@@ -335,6 +340,7 @@ switch ($Quoi) {
     'jaxe' { $want = @('jaxe') }
     'victoryx' { $want = @('victoryx') }
     'vodka' { $want = @('vodka', 'vodka-rdna') }
+    'tequila' { $want = @('tequila') }
     'lesdeux' { $want = @('jaxe', 'victoryx') }
 }
 

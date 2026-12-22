@@ -21,7 +21,7 @@ function Show-Menu {
     Write-Host ''
 }
 
-while ($true) {
+:menu while ($true) {
     Show-Menu
     $choix = Read-Host '  Ton choix (1/2/3)'
     switch ($choix.Trim()) {
@@ -37,7 +37,7 @@ while ($true) {
             Write-Host ''
             Read-Host '  Appuie sur Entree pour revenir au menu'
         }
-        '3' { break }
+        '3' { break menu }
         default {
             Write-Host '  Choix invalide : tape 1, 2 ou 3.' -ForegroundColor Red
             Start-Sleep -Milliseconds 900

@@ -65,6 +65,7 @@ Si tu préfères un fork précis sans passer par le menu :
 ```powershell
 .\Appliquer-Touches.cmd -Quoi jaxe
 .\Appliquer-Touches.cmd -Quoi vodka
+.\Appliquer-Touches.cmd -Quoi tequila
 .\Appliquer-Touches.cmd -Quoi victoryx
 .\Appliquer-Touches.cmd -Quoi lesdeux   # jaxe + VictoryX
 ```
@@ -128,7 +129,7 @@ Directives disponibles :
 | --- | --- |
 | `type` | `verbatim` pour un format à lignes telles quelles (`controls.ini`), sinon fusion standard. |
 | `dossier` | Dossier du fork. Accepte un joker, ex. `C:\game\VictoryX*`. |
-| `fichier`, `fichier2`, `fichier3` | Chemins cibles, dans l'ordre de priorité. Le premier existant est utilisé. |
+| `fichier`, `fichier2`, `fichier3`, `fichier4` | Chemins cibles, dans l'ordre de priorité. Le premier existant est utilisé. |
 | `config` | Chemin vers un `launcher-config.json` du lanceur. |
 | `config_fichier`, `config_dossier` | Clé JSON à lire dans ce fichier (ex. `paths.bindings`, `paths.dataDir`). |
 | `reparer_lanceur` | `oui` pour reappliquer le correctif du lanceur jaxe (défaut). |
