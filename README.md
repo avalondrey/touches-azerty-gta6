@@ -1,6 +1,8 @@
-# Touches AZERTY pour forks GTA 6
+# ZQSD VI | SafeBinds
 
-Une petite boîte à outils Windows qui garde **une seule disposition AZERTY (ZQSD)** pour tous tes forks GTA 6, présents et futurs — et qui permet aussi de **synchroniser les sauvegardes** entre forks.
+![ZQSD VI | SafeBinds](docs/banner.png)
+
+**ZQSD VI | SafeBinds** est une petite boîte à outils Windows qui garde **une seule disposition AZERTY (ZQSD)** pour tous tes forks GTA 6, présents et futurs — avec **sauvegarde automatique `.bak` avant chaque écriture** et **synchronisation des sauvegardes** entre forks.
 
 Pas de fichier par fork à recopier à la main : tout part de [`touches.ini`](touches.ini). Le script détecte les forks, fusionne les touches connues dans leurs fichiers de configuration, et **sauvegarde l'ancien fichier avant chaque écriture**.
 
@@ -47,17 +49,20 @@ Pour prévisualiser sans rien écrire :
 
 ### Installation manuelle (mode "mod" / preset)
 
-Le dossier [`presets/`](presets/) contient un `bindings.ini` AZERTY pret a copier pour chaque fork (Jaxe, VODKA-RDNA, VODKA-skuza, Tequila). Utile si tu veux deposer le fichier a la main comme un mod : voir [`presets/README.md`](presets/README.md) pour l'emplacement exact. L'outil (`Touches-AZERTY.cmd`) reste recommande car il fusionne les touches sans ecraser tes autres reglages.
+Le dossier [`presets/`](presets/) contient un `bindings.ini` AZERTY prêt à copier pour chaque fork (Jaxe, VODKA-RDNA, VODKA-skuza, Tequila). Utile si tu veux déposer le fichier à la main comme un mod : voir [`presets/README.md`](presets/README.md) pour l'emplacement exact. L'outil (`Touches-AZERTY.cmd`) reste recommandé car il fusionne les touches sans écraser tes autres réglages.
 
 ---
 
 ## Le menu
 
 ```
-=== Touches AZERTY ===
-  1. Appliquer les touches AZERTY (tous les forks)
-  2. Aller chercher les sauvegardes (synchroniser les forks)
-  3. Quitter
+  ===============================================
+     ZQSD VI | SafeBinds  -  GTA 6 forks
+  ===============================================
+
+  [1]  Appliquer les touches AZERTY (tous les forks)
+  [2]  Synchroniser les sauvegardes (choisir source / cibles)
+  [3]  Quitter
 ```
 
 - **Choix 1** — applique la disposition à tous les forks détectés.
@@ -215,6 +220,14 @@ Avant chaque copie :
 **Erreur de lanceur jaxe** — le script réapplique automatiquement le correctif. Pour le désactiver : `reparer_lanceur = non` dans `[jaxe]`.
 
 **Besoin d'annuler une écriture** — supprime le `.bak-AAAAMMJJ-HHMMSS` correspondant, renomme-le en nom d'origine et relance le jeu.
+
+---
+
+---
+
+## PortWatch
+
+La fiche du mod est préparée dans [`PORTWATCH.md`](PORTWATCH.md) (nom **ZQSD VI | SafeBinds**, résumé, description, bannière et icône dans `docs/`), avec un pas-à-pas dans [`TUTO-PORTWATCH.md`](TUTO-PORTWATCH.md), pour le catalogue [PortWatch Mods](https://portwatch-vi.xyz/mods/).
 
 ---
 

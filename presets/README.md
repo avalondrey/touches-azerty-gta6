@@ -1,4 +1,4 @@
-﻿# Presets AZERTY (prêts à déposer)
+﻿# ZQSD VI | SafeBinds — Presets AZERTY (prêts à déposer)
 
 Ces fichiers sont des **presets prêts à l'emploi** : copie le `bindings.ini` du dossier correspondant à ton fork **à la place** du tien (ferme le jeu/launcher d'abord). Fais une copie de ton fichier d'origine si tu veux pouvoir revenir en arrière.
 

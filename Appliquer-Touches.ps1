@@ -1,4 +1,5 @@
 <#
+  ZQSD VI | SafeBinds
   Applique la disposition AZERTY a tous les forks connus, a partir d'un
   seul fichier : touches.ini.
 
@@ -345,7 +346,7 @@ switch ($Quoi) {
 }
 
 Write-Host ''
-Write-Host '=== Touches AZERTY : application ===' -ForegroundColor Cyan
+Write-Host '=== ZQSD VI | SafeBinds : application ===' -ForegroundColor Cyan
 if ($Simuler) { Write-Host '(simulation : rien n est ecrit)' -ForegroundColor Yellow }
 
 foreach ($job in $jobs) {

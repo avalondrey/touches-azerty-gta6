@@ -1,5 +1,5 @@
-# Menu simple pour appliquer les touches AZERTY ou synchroniser les sauvegardes.
-# Lance par Touches-AZERTY.cmd (double-clic).
+# ZQSD VI | SafeBinds - menu simple pour appliquer les touches AZERTY
+# ou synchroniser les sauvegardes. Lance par Touches-AZERTY.cmd (double-clic).
 
 $ErrorActionPreference = 'Stop'
 $dir = $PSScriptRoot
@@ -8,7 +8,7 @@ function Show-Menu {
     Clear-Host
     Write-Host ''
     Write-Host '  ===============================================' -ForegroundColor Cyan
-    Write-Host '     TOUCHES AZERTY  -  GTA 6 forks' -ForegroundColor White
+    Write-Host '     ZQSD VI | SafeBinds  -  GTA 6 forks' -ForegroundColor White
     Write-Host '  ===============================================' -ForegroundColor Cyan
     Write-Host ''
     Write-Host '  [1]' -ForegroundColor Green -NoNewline; Write-Host '  Appliquer les touches AZERTY (tous les forks)' -ForegroundColor White
