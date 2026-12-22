@@ -10,7 +10,10 @@ Tout est déjà prêt dans ce dépôt (`PORTWATCH.md`, `docs/banner.png`, `docs/
 ## 2) Récupérer le code de vérification (validation immédiate)
 1. Sur le formulaire, la bloc **Prove the repository is yours** affiche un code unique.
 2. Copie ce code.
-3. Dans le dépôt `avalondrey/touches-azerty-gta6`, crée un fichier `.portwatch` à la racine contenant **uniquement** ce code, puis commite/pousse (`git add .portwatch && git commit -m "PortWatch verify" && git push`).
+3. Dans le dépôt `avalondrey/touches-azerty-gta6`, crée un fichier `.portwatch` à la racine contenant **uniquement** ce code, puis commite et pousse (en PowerShell, sépare les commandes par `;` ou lance-les une par une) :
+   ```powershell
+   git add .portwatch; git commit -m "PortWatch verify"; git push
+   ```
    - Alternative : ajoute la ligne dans le `README.md`.
    - Sans ce code, la fiche passe en revue manuelle (quelques heures/jours). Avec lui, **tous les contrôles passent et la fiche est publiée tout de suite**.
 
