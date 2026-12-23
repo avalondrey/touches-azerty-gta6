@@ -16,6 +16,7 @@ Pas de fichier par fork à recopier à la main : tout part de [`touches.ini`](to
 - [Disposition AZERTY](#disposition-azerty)
 - [Fonctionnement](#fonctionnement)
 - [Configurer `touches.ini`](#configurer-touchesini)
+- [Forks compatibles](#forks-compatibles)
 - [Ajouter un nouveau fork](#ajouter-un-nouveau-fork)
 - [Synchronisation des sauvegardes](#synchronisation-des-sauvegardes)
 - [Sécurité et confidentialité](#sécurité-et-confidentialité)
@@ -149,6 +150,42 @@ Les chemins peuvent utiliser les variables d'environnement (`%APPDATA%`, `%LOCAL
 
 ---
 
+## Forks compatibles
+
+Forks confirmés / pris en charge (détection auto ou section dédiée). La liste de référence des forks PC vient du classement [PortWatch](https://portwatch-vi.xyz/) et du projet [gta6-save-to-anything](https://github.com/Noamb15/gta6-save-to-anything) (qui liste les émulateurs dont les saves sont compatibles).
+
+| Fork | Touches AZERTY | Notes |
+| --- | --- | --- |
+| **Jaxe** (`jaxe-v*`) | section dédiée | bindings.ini Darner + contrôles avion/hélico AZERTY (PR #432). |
+| **VODKA** ([skuza-oss/vodka](https://github.com/skuza-oss/vodka), NVIDIA) | section dédiée | chemin lu depuis le launcher (`paths.gameDir` / `paths.bindings`). |
+| **VODKA-RDNA** ([VGLALALA/vodka-rdna](https://github.com/VGLALALA/vodka-rdna), AMD) | section dédiée | chemin lu depuis le launcher. |
+| **TEQUILA** ([neon-agi/tequila](https://github.com/neon-agi/tequila)) | section dédiée | launcher `app.tequila.launcher` / moteur vodka. |
+| **VictoryX / ReVive** ([VictoryX-dev/Revive](https://github.com/VictoryX-dev/Revive)) | section dédiée (verbatim) | format `controls.ini` (snake_case), profil Classic PC conservé. |
+| **MiniXS** (MiniXS Launcher) | section dédiée (verbatim) | format `controls.ini`, profil + build actif. |
+| **LarpCity** / larp | auto (Darner) | `%LOCALAPPDATA%\larp\data` ou dossier du build. |
+| **larp-amd** | auto (Darner) | idem larp. |
+| **victory-bogdy** ([ByBogdy](https://github.com/ByBogdy)) | auto (Darner) | `%LOCALAPPDATA%\VIctoryBogdy\data` / `victory\data`. |
+| **JustCity** ([JustNowaa/JustCity](https://github.com/JustNowaa/JustCity)) | auto (Darner) | `%LOCALAPPDATA%\JustCity\data`. |
+| **VIctory-xmem** | auto (Darner) | `%LOCALAPPDATA%\victory\data`. |
+| **Darner** | auto (Darner) | `%LOCALAPPDATA%\darner\data`. |
+| **ReVIctory** ([ReTerryDavis](https://github.com/ReTerryDavis)) | auto (Darner) | `%LOCALAPPDATA%\revictory\data`. |
+| **ReVictory-RDNA3** ([VGLALALA](https://github.com/VGLALALA)) | auto (Darner) | `data` du dossier ReVictory-RDNA3 / larp. |
+| **kestrel-next** ([niansi12580/kestrel-next](https://github.com/niansi12580/kestrel-next)) | auto (Darner) | dossier `kestrel-next\data` ou `%LOCALAPPDATA%\kestrel-next\data`. |
+| **victory-rx580** ([bymsec/victory-rx580](https://github.com/bymsec/victory-rx580)) | auto (Darner) | `%LOCALAPPDATA%\victory\data`. |
+| **Leila** ([tshadofr/Leila](https://github.com/tshadofr/Leila)) | auto (Darner) | `%LOCALAPPDATA%\Leila\data`. |
+| **DarlingLucia** ([Praisser/DarlingLucia](https://github.com/Praisser/DarlingLucia)) | auto (Darner) | `%LOCALAPPDATA%\DarlingLucia\data`. |
+| **Gimmzy** | auto (Darner) | `%LOCALAPPDATA%\larp\data`. |
+| **Kelvaroq** ([fablinoo/kelvaroq](https://github.com/fablinoo/kelvaroq)) | auto (Darner) | `%LOCALAPPDATA%\Kelvaroq\data`. |
+| **yotikz** ([Kosko4578/yotikz](https://github.com/Kosko4578/yotikz)) | auto (Darner) | `data` à côté de `Yotikz.exe`. |
+| **clancy-larp** ([ka1qux/clancy-larp](https://github.com/ka1qux/clancy-larp)) | auto (Darner) | `data` à côté du launcher. |
+| **PengVIn** (Linux) | preset manuel | `~/.local/share/PengVIn/saves` (bindings selon format du fork). |
+| **larp-more-better** ([larp-more-better](https://github.com/larp-more-better/larp-more-better)) | auto (Darner) | `data` à côté de `larp-launcher.exe`. |
+| **Palmline** ([DismalWraps/Palmline](https://github.com/DismalWraps/Palmline)) | auto (Darner) | `%LOCALAPPDATA%\palmline\data`. |
+| **Mandy** (Leonida launcher) | auto (Darner) | `%LOCALAPPDATA%\Leonida\d3d12\data` (si bindings.ini présent). |
+| **Autre fork (format Darner)** | auto | tout `bindings.ini` contenant `MoveUp`/`MoveLeft` sous les racines scannées reçoit `[commun]`. |
+
+> **Comment ça marche :** la détection automatique (`[auto]` dans `touches.ini`) scanne `C:\game`, `%LOCALAPPDATA%` et `%APPDATA%` et n'applique `[commun]` qu'aux fichiers qui ressemblent vraiment à des bindings GTA 6. Les forks au format `controls.ini` (VictoryX/MiniXS) ont une section dédiée.
+
 ## Ajouter un nouveau fork
 
 - **Format `bindings.ini` famille Darner/larp/vodka** (`MoveUp = W`, etc.) : rien à faire. Il est détecté automatiquement sous les racines connues et reçoit `[commun]`.
@@ -225,6 +262,12 @@ Avant chaque copie :
 
 ---
 
+## Mod VISE (optionnel, Jaxe/Tequila)
+
+Pour les forks avec VISE (Jaxe, etc.), un script mod est fourni : mod/ZQSD-SafeBinds/zqsd-safebinds.luau.
+Copie-le dans <fork>\bin\scripts\ (ou scripts\) : il se charge automatiquement au lancement.
+
+> Le remap AZERTY réel se fait en patchant indings.ini/controls.ini (menu choix 1). Le script VISE sert de confirmation/pack mod ; il ne remplace pas le patch des fichiers de config.
 ## PortWatch
 
 La fiche du mod est préparée dans [`PORTWATCH.md`](PORTWATCH.md) (nom **ZQSD VI | SafeBinds**, résumé, description, bannière et icône dans `docs/`), avec un pas-à-pas dans [`TUTO-PORTWATCH.md`](TUTO-PORTWATCH.md), pour le catalogue [PortWatch Mods](https://portwatch-vi.xyz/mods/).

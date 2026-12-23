@@ -73,11 +73,28 @@ function Get-ForkLabel([string]$dir) {
         '\\victory-amd\\'                 { return 'victory-amd' }
         '\\revictory\\'                   { return 'revictory' }
         '\\darner\\'                      { return 'Darner' }
-        '\\Leonida\\'                     { return 'Leonida' }
-        '\\victory\\data\\'               { return 'victory (MiniXS)' }
+        '\\VIctoryBogdy\\'                { return 'victory-bogdy' }
+        '\\JustCity\\'                    { return 'JustCity' }
+        '\\darner\\data\\'                { return 'Darner' }
+        '\\revictory\\data\\'             { return 'ReVIctory' }
+        '\\Revictory-RDNA3\\'             { return 'ReVictory-RDNA3' }
+        '\\kestrel-next\\'                { return 'kestrel-next' }
+        '\\Leila\\'                       { return 'Leila' }
+        '\\VictoryX\\'                    { return 'VictoryX / ReVive' }
+        '\\DarlingLucia\\'                { return 'DarlingLucia' }
+        '\\Kelvaroq\\'                    { return 'Kelvaroq' }
+        '\\yotikz\\'                      { return 'yotikz' }
+        '\\clancy-larp\\'                 { return 'clancy-larp' }
+        '\\PengVIn\\'                     { return 'PengVIn' }
+        '\\larp-more-better\\'            { return 'larp-more-better' }
+        '\\palmline\\'                    { return 'Palmline' }
+        '\\TEQUILA\\'                     { return 'TEQUILA' }
+        '\\tequila\\'                     { return 'tequila' }
+        '\\Leonida\\'                     { return 'Mandy (Leonida)' }
+        '\\victory\\data\\'               { return 'victory (MiniXS/larp)' }
         '\\minivi-launcher\\'             { return 'MiniXS launcher' }
         '\\MiniXS Launcher\\'             { return 'MiniXS launcher' }
-        '\\app\.tequila\.launcher\\'      { return 'tequila' }
+        '\\app\.tequila\.launcher\\'      { return 'tequila (launcher)' }
         '\\VIctoryBogdy\\'                { return 'VIctoryBogdy' }
     }
     if ($parent -eq 'data') { return $grand }
