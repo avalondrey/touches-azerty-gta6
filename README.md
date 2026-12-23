@@ -262,12 +262,14 @@ Avant chaque copie :
 
 ---
 
-## Mod VISE (optionnel, Jaxe/Tequila)
+## Mod VISE / ASI (optionnel, Jaxe/Tequila)
 
-Pour les forks avec VISE (Jaxe, etc.), un script mod est fourni : mod/ZQSD-SafeBinds/zqsd-safebinds.luau.
-Copie-le dans <fork>\bin\scripts\ (ou scripts\) : il se charge automatiquement au lancement.
+Pack mod prêt à l'emploi dans `mod/ZQSD-SafeBinds/` :
 
-> Le remap AZERTY réel se fait en patchant indings.ini/controls.ini (menu choix 1). Le script VISE sert de confirmation/pack mod ; il ne remplace pas le patch des fichiers de config.
+- **ASI (mods launcher)** : copie `mod/ZQSD-SafeBinds/ZQSD-SafeBinds.asi` dans `<fork>\mods\` (ex: `C:\game\jaxe-v...\mods\` ou `C:\game\tequila-win64\mods\`). Le launcher/loader le charge au démarrage (avant le jeu), comme tout mod .asi/.dll.
+- **Script VISE** : copie `mod/ZQSD-SafeBinds/zqsd-safebinds.luau` dans `<fork>\bin\scripts\` (ou `scripts\`). VISE le charge automatiquement.
+
+> Le remap AZERTY réel se fait en patchant `bindings.ini`/`controls.ini` (menu choix 1, **recommandé**). L'ASI/script sert de pack mod chargeable par le launcher ; le patch de config reste la méthode fiable pour tous les forks (Jaxe/Vodka/Tequila/VictoryX/MiniXS/etc.).
 ## PortWatch
 
 La fiche du mod est préparée dans [`PORTWATCH.md`](PORTWATCH.md) (nom **ZQSD VI | SafeBinds**, résumé, description, bannière et icône dans `docs/`), avec un pas-à-pas dans [`TUTO-PORTWATCH.md`](TUTO-PORTWATCH.md), pour le catalogue [PortWatch Mods](https://portwatch-vi.xyz/mods/).
