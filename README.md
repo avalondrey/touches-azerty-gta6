@@ -264,12 +264,23 @@ Avant chaque copie :
 
 ## Mod VISE / ASI (optionnel, Jaxe/Tequila)
 
-Pack mod prêt à l'emploi dans `mod/ZQSD-SafeBinds/` :
+Pack mod prêt à l'emploi dans `mod/ZQSD-SafeBinds/`.
 
-- **ASI (mods launcher)** : copie `mod/ZQSD-SafeBinds/ZQSD-SafeBinds.asi` dans `<fork>\mods\` (ex: `C:\game\jaxe-v...\mods\` ou `C:\game\tequila-win64\mods\`). Le launcher/loader le charge au démarrage (avant le jeu), comme tout mod .asi/.dll.
-- **Script VISE** : copie `mod/ZQSD-SafeBinds/zqsd-safebinds.luau` dans `<fork>\bin\scripts\` (ou `scripts\`). VISE le charge automatiquement.
+**Téléchargement (important) :** télécharge le fichier **RAW** (pas la page GitHub) :
+- https://raw.githubusercontent.com/avalondrey/touches-azerty-gta6/main/mod/ZQSD-SafeBinds/ZQSD-SafeBinds.asi
+  (clic droit → “Enregistrer le lien sous…”). Le fichier doit faire ~1 Ko et commencer par MZ (une vraie DLL). Si tu obtiens un gros fichier HTML, c’est que tu as téléchargé la page web au lieu du raw.
 
-> Le remap AZERTY réel se fait en patchant `bindings.ini`/`controls.ini` (menu choix 1, **recommandé**). L'ASI/script sert de pack mod chargeable par le launcher ; le patch de config reste la méthode fiable pour tous les forks (Jaxe/Vodka/Tequila/VictoryX/MiniXS/etc.).
+**Installation (.asi, Jaxe / Tequila / loader mods) :**
+1. Ferme le jeu/launcher.
+2. Copie ZQSD-SafeBinds.asi dans le dossier mods\ du fork :
+   - Jaxe : C:\game\jaxe-v...\mods\ZQSD-SafeBinds.asi
+   - Tequila : C:\game\tequila-win64\mods\ZQSD-SafeBinds.asi (ou le dossier mods\ du runner)
+3. Dans le launcher Jaxe : **Mods = On** et vérifie que JAXE_NO_MODS n’est **pas** présent dans Extra (sinon les mods sont désactivés). Au besoin : **Tools → Mod Order** pour confirmer que l’ASI est listée/activée.
+4. Lance le jeu. L’ASI écrit zqsd-safebinds.log à côté de l’exe du jeu quand elle est chargée.
+
+**Script VISE (optionnel) :** copie mod/ZQSD-SafeBinds/zqsd-safebinds.luau dans <fork>\bin\scripts\ (ou scripts\).
+
+> **Le remap AZERTY réel se fait en patchant indings.ini/controls.ini (menu choix 1, recommandé).** C’est la seule méthode fiable pour *tous* les forks (Jaxe/Vodka/Tequila/VictoryX/MiniXS/Darner/larp/ReVive/etc.) car chaque fork lit sa config avant le jeu et n’expose pas la même API d’input. L’ASI/script est un mod chargeable par le launcher (confirmation/log) ; pour que ZQSD fonctionne en jeu, applique le patch de config (choix 1).
 ## PortWatch
 
 La fiche du mod est préparée dans [`PORTWATCH.md`](PORTWATCH.md) (nom **ZQSD VI | SafeBinds**, résumé, description, bannière et icône dans `docs/`), avec un pas-à-pas dans [`TUTO-PORTWATCH.md`](TUTO-PORTWATCH.md), pour le catalogue [PortWatch Mods](https://portwatch-vi.xyz/mods/).

@@ -8,6 +8,12 @@ Pack mod à déposer dans un fork GTA 6 PC (Jaxe, Tequila, etc.).
 - `Installer-Mod-VISE.cmd` : installe le script VISE dans le fork de ton choix.
 - `zqsd_safebinds_asi.c` : source du .asi (recompilable MinGW/MSVC).
 
+## Téléchargement
+⚠️ Télécharge le fichier RAW (pas la page GitHub) :
+https://raw.githubusercontent.com/avalondrey/touches-azerty-gta6/main/mod/ZQSD-SafeBinds/ZQSD-SafeBinds.asi
+(clic droit → Enregistrer le lien sous…). Taille attendue ~1 Ko, commence par "MZ".
+Si tu as un gros fichier HTML = mauvaise téléchargement (page web).
+
 ## Installation (mod launcher .asi) — le plus simple
 1. Ferme le jeu/launcher.
 2. Copie `ZQSD-SafeBinds.asi` dans le dossier `mods\` du fork :

@@ -1,4 +1,4 @@
-﻿# PortWatch listing (prêt à coller)
+# PortWatch listing (prêt à coller)
 
 **Nom :** ZQSD VI | SafeBinds
 
