@@ -163,7 +163,7 @@ Forks confirmés / pris en charge (détection auto ou section dédiée). La list
 | **Vodka Rebuild** | section dédiée | launcher %APPDATA%\Vodka Rebuild (paths.bindings/dataDir). |
 | **Vodka Continued** | section dédiée | fork VODKA (launcher config si présent) + dossier du build. |
 | **ROSE** | section dédiée | launcher %APPDATA%\com.nexaverse.rose (paths.bindings/dataDir). |
-| **Suspect** (VictoryX/ReVive) | section dédiée (controls.ini) | dossier du build / config launcher. |
+| **Suspect** | détecté (best-effort) | format variable selon version (certaines builds utilisent truekeys/natif, pas bindings.ini). L'auto-scan patch les vrais bindings.ini/controls.ini trouvés ; pas de faux fichier créé. |
 | **WingVIn** (PengVIn portable) | non supporté (format différent) | WingVIn/PengVIn utilise RICO (config/key-binds.rdr2.txt, voir KEYBINDS.txt) et non indings.ini ; remap manuel dans ce fichier. |
 | **VictoryX / ReVive** ([VictoryX-dev/Revive](https://github.com/VictoryX-dev/Revive)) | section dédiée (verbatim) | format `controls.ini` (snake_case), profil Classic PC conservé. |
 | **MiniXS** (MiniXS Launcher) | section dédiée (verbatim) | format `controls.ini`, profil + build actif. |
