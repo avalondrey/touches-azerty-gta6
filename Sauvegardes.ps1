@@ -74,6 +74,11 @@ function Get-ForkLabel([string]$dir) {
         '\\game\\jaxe\\data\\'            { return 'jaxe' }
         '\\app\.vglalala\.vodka-rdna\\'   { return 'vodka-rdna' }
         '\\app\.skuza\.vodka\\'           { return 'vodka (skuza)' }
+        '\\Vodka Rebuild\\\\'              { return 'Vodka Rebuild' }
+        '\\vodka-continued\\\\'            { return 'vodka-continued' }
+        '\\com\.nexaverse\.rose\\\\'        { return 'ROSE' }
+        '\\Suspect\\\\'                    { return 'Suspect' }
+        '\\WingVIn\\\\'                    { return 'WingVIn' }
         '\\VictoryX\\userdata\\'          { return 'VictoryX' }
         '\\larp-larpcity\\'               { return 'larp-larpcity' }
         '\\larp-amd\\'                    { return 'larp-amd' }

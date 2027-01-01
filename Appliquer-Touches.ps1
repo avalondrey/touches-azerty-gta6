@@ -26,7 +26,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('tous', 'jaxe', 'victoryx', 'vodka', 'tequila', 'lesdeux')]
+    [ValidateSet('tous', 'jaxe', 'victoryx', 'vodka', 'tequila', 'lesdeux', 'rose', 'suspect', 'vodka-rebuild', 'vodka-continued', 'wingvin')]
     [string]$Quoi = 'tous',
     [switch]$Simuler,
     [switch]$SansAuto
@@ -340,9 +340,14 @@ $want = @()
 switch ($Quoi) {
     'jaxe' { $want = @('jaxe') }
     'victoryx' { $want = @('victoryx') }
-    'vodka' { $want = @('vodka', 'vodka-rdna') }
+    'vodka' { $want = @('vodka', 'vodka-rdna', 'vodka-rebuild', 'vodka-continued', 'rose') }
     'tequila' { $want = @('tequila') }
     'lesdeux' { $want = @('jaxe', 'victoryx') }
+    'rose' { $want = @('rose') }
+    'suspect' { $want = @('suspect') }
+    'vodka-rebuild' { $want = @('vodka-rebuild') }
+    'vodka-continued' { $want = @('vodka-continued') }
+    'wingvin' { $want = @('wingvin') }
 }
 
 Write-Host ''

@@ -160,6 +160,11 @@ Forks confirmés / pris en charge (détection auto ou section dédiée). La list
 | **VODKA** ([skuza-oss/vodka](https://github.com/skuza-oss/vodka), NVIDIA) | section dédiée | chemin lu depuis le launcher (`paths.gameDir` / `paths.bindings`). |
 | **VODKA-RDNA** ([VGLALALA/vodka-rdna](https://github.com/VGLALALA/vodka-rdna), AMD) | section dédiée | chemin lu depuis le launcher. |
 | **TEQUILA** ([neon-agi/tequila](https://github.com/neon-agi/tequila)) | section dédiée | launcher `app.tequila.launcher` / moteur vodka. |
+| **Vodka Rebuild** | section dédiée | launcher %APPDATA%\Vodka Rebuild (paths.bindings/dataDir). |
+| **Vodka Continued** | section dédiée | fork VODKA (launcher config si présent) + dossier du build. |
+| **ROSE** | section dédiée | launcher %APPDATA%\com.nexaverse.rose (paths.bindings/dataDir). |
+| **Suspect** (VictoryX/ReVive) | section dédiée (controls.ini) | dossier du build / config launcher. |
+| **WingVIn** (PengVIn portable) | non supporté (format différent) | WingVIn/PengVIn utilise RICO (config/key-binds.rdr2.txt, voir KEYBINDS.txt) et non indings.ini ; remap manuel dans ce fichier. |
 | **VictoryX / ReVive** ([VictoryX-dev/Revive](https://github.com/VictoryX-dev/Revive)) | section dédiée (verbatim) | format `controls.ini` (snake_case), profil Classic PC conservé. |
 | **MiniXS** (MiniXS Launcher) | section dédiée (verbatim) | format `controls.ini`, profil + build actif. |
 | **LarpCity** / larp | auto (Darner) | `%LOCALAPPDATA%\larp\data` ou dossier du build. |
